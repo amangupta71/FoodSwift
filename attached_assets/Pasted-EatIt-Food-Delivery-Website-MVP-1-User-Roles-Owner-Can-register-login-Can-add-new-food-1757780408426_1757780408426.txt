@@ -1,0 +1,164 @@
+EatIt - Food Delivery Website MVP
+1. User Roles
+
+Owner
+
+Can register/login.
+
+Can add new food items.
+
+Can add new categories.
+
+Can view a list of existing items and categories.
+
+Customer
+
+Can register/login.
+
+Can browse food items by category.
+
+Can add items to cart.
+
+Can enter delivery location and phone number.
+
+Can place an order.
+
+2. Features & Flow
+Owner Flow
+
+Login / Register
+
+Email & password authentication.
+
+Dashboard
+
+Add new category:
+
+Category name
+
+Description (optional)
+
+Add new food item:
+
+Item name
+
+Description
+
+Price
+
+Category selection
+
+Upload image (optional)
+
+View items & categories
+
+Customer Flow
+
+Login / Register
+
+Email & password authentication.
+
+Browse Menu
+
+Filter items by category
+
+View item details (name, description, price)
+
+Cart
+
+Add/remove items
+
+Update quantity
+
+Checkout
+
+Enter delivery location
+
+Enter phone number
+
+Confirm order
+
+3. Tech Stack
+Layer	Technology
+Frontend	React / Vite / Tailwind CSS
+Backend	Node.js + Express.js
+Database	MongoDB (Mongoose ORM)
+Auth	JWT (JSON Web Tokens)
+Image Upload	Multer (Node.js) / Cloudinary (optional)
+4. Database Models (MongoDB)
+User
+{
+  "_id": "ObjectId",
+  "name": "string",
+  "email": "string",
+  "password": "hashed string",
+  "role": "customer | owner"
+}
+
+Category
+{
+  "_id": "ObjectId",
+  "name": "string",
+  "description": "string"
+}
+
+FoodItem
+{
+  "_id": "ObjectId",
+  "name": "string",
+  "description": "string",
+  "price": "number",
+  "categoryId": "ObjectId",
+  "image": "string (URL)"
+}
+
+Order
+{
+  "_id": "ObjectId",
+  "customerId": "ObjectId",
+  "items": [
+    {
+      "foodItemId": "ObjectId",
+      "quantity": "number"
+    }
+  ],
+  "location": "string",
+  "phoneNumber": "string",
+  "status": "pending | delivered"
+}
+
+5. MVP Pages
+
+Landing Page
+
+Choose role: Customer / Owner
+
+Login / Register Page
+
+Owner Dashboard
+
+Add Category
+
+Add Food Item
+
+View Items & Categories
+
+Customer Dashboard
+
+Browse Menu (with categories)
+
+Cart & Checkout
+
+Order Confirmation Page
+
+6. Optional Enhancements (Post-MVP)
+
+Order tracking
+
+Owner analytics (sales, popular items)
+
+Customer order history
+
+Payment gateway integration
+
+Admin panel to manage users, orders, and content
